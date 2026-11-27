@@ -224,7 +224,7 @@ textarea { resize: vertical; min-height: 64px; }
    Une séance 'planned' dont l’heure de fin est passée s’affiche « à confirmer » toute seule : jamais « faite » par défaut (decisions.md 2026-10-18 (deuxième)).
    fiche : 'ok' quand la fiche est reçue (registre des séances, marque Jotform). Toute séance terminée à partir de
    FORM_FROM sans 'ok' affiche le bouton « Remplir la fiche », qui ouvre le formulaire. Heures : 'HH:MM', ou 'dur' si l’heure n’est pas fixée. */
-const UPDATED = '2026-11-23';
+const UPDATED = '2026-11-27';
 const FORM_URL = 'https://form.jotform.com/262845609478068';
 const FORM_FROM = '2026-10-15'; /* mise en service du formulaire */
 const NO_FICHE = { mental: true, kine: true }; /* types sans fiche : ni étiquette ni lien (Mourad, 2026-10-16, pour l’instant) */
@@ -281,6 +281,14 @@ const WEEKS = [
       [S('physique', 'groupe', '18:30', '19:30', DONE, 'ok', null, '6708424345869043267'), S('tennis', 'groupe', '19:30', '21:00', DONE, 'ok', null, '6708424755864235876', null, 'entier')],
       [S('tennis', 'groupe', '19:30', '21:00', PLAN)],
       [S('tennis', 'groupe', '19:30', '21:00', DONE, 'ok', null, '6710610366682690013', 'entier', 'entier')], [], [S('tennis', 'spécifique', '13:00', '15:00', DONE, 'ok', null, '6712408944025156896', 'entier', 'entier', 'Hassen')]
+    ] },
+  { from: '2026-11-23',
+    days: [
+      [S('physique', 'groupe', '18:30', '19:30', SKIP, null, 'Sarra · Malade'), S('tennis', 'groupe', '19:30', '21:00', SKIP, null, 'Sarra · Malade')],
+      [S('tennis', 'groupe', '19:30', '21:00', DONE, 'ok', null, '6713645826689773765')],
+      [S('physique', 'groupe', '18:30', '19:30', DONE, 'ok', null, '6714500876687883022'), S('tennis', 'groupe', '19:30', '21:00', DONE, 'ok', null, '6714501686687714149')],
+      [S('tennis', 'groupe', '19:30', '21:00', SKIP, null, 'Le coach · Pluie')],
+      [S('physique', 'spécifique', '13:30', '14:30', DONE), S('physique', 'groupe', '18:30', '19:30', DONE), S('tennis', 'groupe', '19:30', '21:00', DONE)], [], []
     ] }
 ];
 
@@ -683,7 +691,20 @@ function renderWeek() {
   const notice = $('notice');
   const last = addDays(WEEKS[WEEKS.length - 1].from, 6);
   notice.hidden = start.where === 'in';
-  if (start.where === 'after') notice.textContent = 'Le planning s’arrête le ' + longDate(last) + '. Papa le met à jour.';
+  if (start.where === 'after') {
+    notice.textContent = 'Le planning s’arrête le ' + longDate(last) + '. Papa le met à jour.';
+    /* Créer la semaine suivante (constat 2026-11-27) : seulement avec la clé, comme les autres boutons d'écriture. La règle « Créer la semaine »
+       tourne aussi chaque jour toute seule ; ce bouton sert à ne pas attendre. */
+    if (confirmKey) {
+      const lundi = addDays(last, 1);
+      notice.appendChild(document.createTextNode(' '));
+      notice.appendChild(btn('quiet', 'Créer la semaine du ' + longDate(lundi), () => {
+        fetch(CONFIRM_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-cle': confirmKey }, body: JSON.stringify({ action: 'semaine', date: lundi }) })
+          .then(res => { if (!res.ok) throw new Error(String(res.status)); toast('Semaine demandée : elle apparaît dans quelques minutes.'); })
+          .catch(() => toast('Envoi impossible : la semaine se créera toute seule dans la nuit.'));
+      }));
+    }
+  }
   if (start.where === 'before') notice.textContent = 'Le planning commence le ' + longDate(WEEKS[0].from) + '.';
   const list = $('days'); list.textContent = '';
   w.days.forEach((sessions, i) => {
