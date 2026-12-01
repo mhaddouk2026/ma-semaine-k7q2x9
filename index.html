@@ -224,7 +224,7 @@ textarea { resize: vertical; min-height: 64px; }
    Une séance 'planned' dont l’heure de fin est passée s’affiche « à confirmer » toute seule : jamais « faite » par défaut (decisions.md 2026-10-18 (deuxième)).
    fiche : 'ok' quand la fiche est reçue (registre des séances, marque Jotform). Toute séance terminée à partir de
    FORM_FROM sans 'ok' affiche le bouton « Remplir la fiche », qui ouvre le formulaire. Heures : 'HH:MM', ou 'dur' si l’heure n’est pas fixée. */
-const UPDATED = '2026-11-30';
+const UPDATED = '2026-12-01';
 const FORM_URL = 'https://form.jotform.com/262845609478068';
 const FORM_FROM = '2026-10-15'; /* mise en service du formulaire */
 const NO_FICHE = { mental: true, kine: true }; /* types sans fiche : ni étiquette ni lien (Mourad, 2026-10-16, pour l’instant) */
@@ -293,7 +293,7 @@ const WEEKS = [
   { from: '2026-11-30',
     days: [
       [S('physique', 'groupe', '18:30', '19:30', DONE, 'ok', null, '6718787866021650617'), S('tennis', 'groupe', '19:30', '21:00', DONE, 'ok', null, '6718788526029441582', null, 'entier')],
-      [S('mental', null, '18:30', '19:30', PLAN), S('tennis', 'groupe', '19:30', '21:00', PLAN)],
+      [S('mental', null, '18:30', '19:30', PLAN), S('tennis', 'groupe', '19:30', '21:00', SKIP, null, 'Le coach · Pluie')],
       [S('physique', 'groupe', '18:30', '19:30', PLAN), S('tennis', 'groupe', '19:30', '21:00', PLAN)],
       [S('tennis', 'groupe', '19:30', '21:00', PLAN)],
       [S('physique', 'spécifique', '13:30', '14:30', PLAN), S('physique', 'groupe', '18:30', '19:30', SKIP, null, 'Sarra · Ne peut pas y assister'), S('tennis', 'groupe', '19:30', '21:00', PLAN)],
