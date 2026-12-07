@@ -546,7 +546,7 @@ function modePick(day, s) {
   r.appendChild(c); return r;
 }
 
-/* Échauffement attendu avant une séance (2-plan/echauffement.md § 2, decisions.md 2026-10-21 (quinzième)) :
+/* Échauffement attendu avant une séance (sarra/02-plan/echauffement.md § 2, decisions.md 2026-10-21 (quinzième)) :
    seulement si la première séance du jour (tennis ou physique, hors annulées) est du tennis, et alors complet (parties 1 et 2) ;
    le reste, rien. Durée inférée, jamais mesurée. */
 const WARM_URL = 'https://claude.ai/artifact/NqPqPDKpETbDsHsP64r5yF';
@@ -563,7 +563,7 @@ function warmFor(sessions, s) {
 /* Mêmes icônes et couleurs que le statut d'une séance : fait = coche verte, à confirmer = point d'interrogation ambre, pas fait = croix grise. */
 const WARM_ST = { ok: ['done', 'Fait'], part: ['part', 'En partie'], non: ['skipped', 'Pas fait'], wait: ['confirm', 'Fiche à remplir'], none: ['confirm', 'Non renseigné'], next: ['planned', 'Prévu'] };
 ICONS.part = SVG('<circle cx="11" cy="11" r="9.6" class="i-pring"/><path d="M11 4.5a6.5 6.5 0 0 0 0 13z" class="i-half"/>');
-const WARM_FROM = { entier: 'ok', partie: 'part', non: 'non' }; /* valeurs de 4-record/ledgers/sessions-2026.md */
+const WARM_FROM = { entier: 'ok', partie: 'part', non: 'non' }; /* valeurs de sarra/03-registre/ledgers/sessions-2026.md */
 function warmRow(w, st) {
   const d = el('details', 'warm' + (st ? ' w-' + st : ''));
   const sum = el('summary');
@@ -575,7 +575,7 @@ function warmRow(w, st) {
   return d;
 }
 
-/* Étirements après une séance (2-plan/etirements.md § 3 : bloc « Jambes » après le physique, bloc « Tennis » après le tennis) : une ligne de texte, sans lien, avec le même statut que l'échauffement (question 3d : s.stretch, WARM_FROM) dès la fiche reçue, le jour même compris. */
+/* Étirements après une séance (sarra/02-plan/etirements.md § 3 : bloc « Jambes » après le physique, bloc « Tennis » après le tennis) : une ligne de texte, sans lien, avec le même statut que l'échauffement (question 3d : s.stretch, WARM_FROM) dès la fiche reçue, le jour même compris. */
 const STRETCH_TYPES = { tennis: 'le tennis', physique: 'le physique' };
 /* Pas d'étirement entre deux séances qui s'enchaînent (moins d'1 h entre la fin de l'une et le début de l'autre) : après la dernière séance
    (tennis ou physique, hors annulées) de la journée, et après toute séance dont la suivante commence plus d'1 h après (decisions.md 2026-10-21 (vingtième)). Heures inconnues : on les prend pour enchaînées. */
