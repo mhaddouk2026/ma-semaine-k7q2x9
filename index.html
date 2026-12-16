@@ -358,7 +358,7 @@ const MODES = { 'groupe': 'Groupe', 'spécifique': 'Spécifique' };
    Le tennis spécifique n’a pas de coach habituel : il se choisit à l’ajout, ou en passant la séance en spécifique, parmi COACHS_TENNIS_SPEC
    (Mourad, 2026-11-03). Le coach s’écrit dans la séance (11ᵉ argument de S) et l’emporte. Affiché seulement au toucher de la séance. */
 const COACH_BY = { kine: 'Ahed', mental: 'Aya' }, COACH_SPEC = { physique: 'Omar' }, COACH_GROUP = { tennis: 'Yassine', physique: 'Dhia' };
-const COACHS_TENNIS_SPEC = ['Hassen', 'Nabil', 'Yassine'];
+const COACHS_TENNIS_SPEC = ['Hassen', 'Yassine'];
 const choisitCoach = (type, mode) => type === 'tennis' && mode === 'spécifique';
 const coachOf = s => s.coach || (s.mode === 'spécifique' ? COACH_SPEC[s.type] : s.mode === 'groupe' ? COACH_GROUP[s.type] : COACH_BY[s.type]) || null;
 /* Formulaire : noms uniques des champs et textes exacts des options (lus sur le formulaire en ligne le 2026-10-16).
