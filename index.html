@@ -582,7 +582,7 @@ function warmFor(sessions, s) {
 /* Mêmes icônes et couleurs que le statut d'une séance : fait = coche verte, à confirmer = point d'interrogation ambre, pas fait = croix grise. */
 const WARM_ST = { ok: ['done', 'Fait'], part: ['part', 'En partie'], non: ['skipped', 'Pas fait'], wait: ['confirm', 'Fiche à remplir'], none: ['confirm', 'Non renseigné'], next: ['planned', 'Prévu'] };
 ICONS.part = SVG('<circle cx="11" cy="11" r="9.6" class="i-pring"/><path d="M11 4.5a6.5 6.5 0 0 0 0 13z" class="i-half"/>');
-const WARM_FROM = { entier: 'ok', partie: 'part', non: 'non' }; /* valeurs de sarra/03-registre/ledgers/sessions-2026.md */
+const WARM_FROM = { entier: 'ok', partie: 'part', non: 'non' }; /* valeurs de sarra/03-registre/registres/seances-2026.md */
 function warmRow(w, st) {
   const d = el('details', 'warm' + (st ? ' w-' + st : ''));
   const sum = el('summary');
